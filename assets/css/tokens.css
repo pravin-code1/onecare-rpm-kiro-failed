@@ -1,0 +1,108 @@
+/*
+  tokens.css
+  ----------
+  Design tokens for the OneCare RPM / FORA IR42 product page.
+
+  Color values are NOT hand-picked. They come from a two-step verified
+  pipeline:
+
+    1. tools/extract_palette.py decodes assets/brand/onecare-logo.png and
+       ranks the dominant non-neutral colors by pixel coverage. Confirmed
+       output (5 swatches forming a blue -> violet -> magenta sweep):
+         #6263E2  30.58%  blue-violet   -> --oc-primary
+         #3459F1   1.97%  pure blue     -> --oc-primary-alt (gradient edge)
+         #9069D3  20.01%  mid purple    -> --oc-secondary
+         #C072C2  32.74%  orchid        -> --oc-accent
+         #EC78B3  14.70%  pink          -> --oc-accent-soft
+
+    2. tools/derive_tokens.py takes those five swatches and derives every
+       other value below (strong/soft variants, ink, muted ink, borders)
+       using HSL adjustments, then prints WCAG 2.1 contrast ratios for
+       every foreground/background pairing the design uses. Nothing here
+       is eyeballed.
+
+  Usage rules learned from the contrast pass (see tools/derive_tokens.py
+  output for the numbers):
+    - White text is AA/AAA-safe on --oc-primary, --oc-primary-strong and
+      --oc-primary-alt (and anywhere along a gradient between them).
+    - White text FAILS AA directly on --oc-secondary / --oc-accent /
+      --oc-accent-soft as flat fills. Those three are used decoratively
+      only: glows, blobs, connector lines, node fills, borders — never as
+      a solid backdrop behind white text.
+    - --oc-accent-strong is a text-safe darkened magenta (AA on white,
+      5.23:1) for small accent labels/icons on light backgrounds.
+    - --oc-accent-soft as a light chip background pairs with --oc-ink
+      text (6.54:1), not white text.
+    - --oc-border / --oc-border-strong intentionally sit below 3:1
+      against white. They are decorative hairlines always paired with
+      shadow + spacing, never the sole boundary indicator, so WCAG 1.4.11
+      does not apply. Real UI boundaries (focus rings, active/selected
+      states) use --oc-primary, which clears 3:1 (4.77:1) for that
+      purpose.
+*/
+
+:root {
+  /* ---- Brand color: core ---- */
+  --oc-primary: #6263E2;
+  --oc-primary-strong: #2223D1;
+  --oc-primary-alt: #3459F1;
+  --oc-primary-soft: #EFEFFC;
+  --oc-primary-softer: #F7F7FE;
+
+  --oc-secondary: #9069D3;
+  --oc-accent: #C072C2;
+  --oc-accent-strong: #A545A7;
+  --oc-accent-soft: #EC78B3;
+
+  /* ---- Brand gradient (verified: AA+ for white text at every stop) ---- */
+  --oc-gradient-safe: linear-gradient(135deg, var(--oc-primary-alt) 0%, var(--oc-primary) 55%, var(--oc-primary-strong) 100%);
+  /* Decorative-only full sweep (never place text directly on this) */
+  --oc-gradient-decorative: linear-gradient(120deg, var(--oc-primary-alt) 0%, var(--oc-primary) 30%, var(--oc-secondary) 60%, var(--oc-accent) 85%, var(--oc-accent-soft) 100%);
+
+  /* ---- Neutrals (brand-tinted, derived from primary hue) ---- */
+  --oc-ink: #18182D;
+  --oc-ink-muted: #5A5A7C;
+  --oc-border: #D7D8EC;
+  --oc-border-strong: #B3B4DB;
+  --oc-surface: #FFFFFF;
+  --oc-surface-tint: #F8F8FE;
+
+  /* ---- Spacing scale (4px base) ---- */
+  --space-3xs: 4px;
+  --space-2xs: 8px;
+  --space-xs: 12px;
+  --space-sm: 16px;
+  --space-md: 24px;
+  --space-lg: 32px;
+  --space-xl: 48px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 128px;
+  --section-padding-y: clamp(64px, 8vw, 128px);
+
+  /* ---- Radius scale ---- */
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+
+  /* ---- Shadows (soft, brand-tinted, never harsh black) ---- */
+  --shadow-sm: 0 2px 8px rgba(24, 24, 45, 0.05);
+  --shadow-md: 0 8px 24px rgba(98, 99, 226, 0.12);
+  --shadow-lg: 0 20px 48px rgba(98, 99, 226, 0.16);
+  --shadow-glow: 0 0 0 1px var(--oc-primary), 0 12px 32px rgba(98, 99, 226, 0.22);
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-fast: 200ms;
+  --duration-base: 400ms;
+  --duration-slow: 700ms;
+  --duration-float: 6000ms;
+  --duration-flow: 5000ms;
+
+  /* ---- Layout ---- */
+  --container-max: 1280px;
+  --container-padding: clamp(20px, 5vw, 64px);
+}

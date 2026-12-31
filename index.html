@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FORA IR42 Thermometer &amp; OneCare RPM | Remote Temperature Monitoring</title>
+<meta name="description" content="See how the FORA IR42 thermometer works within the OneCare RPM remote patient monitoring workflow, from temperature reading to care team review.">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/sections.css">
+<noscript>
+  <style>
+    /* Without JS, assets/js/main.js never adds .is-visible, so force
+       every reveal element visible outright rather than leaving it
+       permanently hidden at opacity:0. */
+    .reveal, .reveal-scale { opacity: 1 !important; transform: none !important; }
+  </style>
+</noscript>
+</head>
+<body>
+
+<!-- ============================================================
+     HERO SECTION
+     ============================================================ -->
+<section class="hero section" aria-label="FORA IR42 Thermometer overview">
+  <div class="container">
+    <div class="hero__grid">
+
+      <div class="hero__text">
+        <p class="eyebrow hero__eyebrow reveal" style="--delay:0ms;">FORA IR42 Thermometer</p>
+        <h1 class="h1 hero__heading reveal" style="--delay:120ms;">How FORA IR42 Works with OneCare RPM</h1>
+        <div class="hero__body reveal" style="--delay:280ms;">
+          <p class="body-lg">The FORA IR42 can support temperature monitoring within a patient's remote care plan. Temperature readings can be incorporated into the OneCare RPM workflow based on the configured device integration and monitoring process.</p>
+          <p class="body-lg">Care teams can review temperature alongside other supported patient measurements, helping maintain greater visibility into patient health between visits.</p>
+        </div>
+      </div>
+
+      <div class="hero__cta-wrap reveal" style="--delay:420ms;">
+        <!-- Placeholder destination: replace with the real RPM demo booking
+             URL or form link once available. -->
+        <a href="#book-demo" class="btn btn-primary">Book an RPM Demo</a>
+      </div>
+
+      <div class="hero__visual">
+        <div class="hero__visual-inner reveal-scale" style="--delay:200ms;">
+
+          <!-- Hand-built illustration of a non-contact forehead
+               thermometer. No brand text, numbers, or spec labels are
+               drawn on the device itself -- purely a generic medical
+               device silhouette rendered in brand tokens. The device
+               group gets a slow ambient float once revealed (see
+               .device-float in sections.css); disabled entirely under
+               prefers-reduced-motion. -->
+          <svg class="device-illustration" viewBox="0 0 440 550" fill="none" role="img" aria-label="Illustration of a non-contact forehead thermometer">
+            <defs>
+              <!-- Colors set via CSS classes below, not inline attributes:
+                   var() inside SVG presentation attributes (fill, stroke,
+                   stop-color) has inconsistent cross-browser support, but
+                   var() inside real CSS rules is universally reliable. -->
+              <linearGradient id="deviceBody" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop class="stop-primary-alt" offset="0%"/>
+                <stop class="stop-primary" offset="55%"/>
+                <stop class="stop-secondary" offset="100%"/>
+              </linearGradient>
+              <linearGradient id="deviceHighlight" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop class="stop-white-35" offset="0%"/>
+                <stop class="stop-white-0" offset="100%"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Concentric radial monitoring rings, behind the device -->
+            <g class="device-rings">
+              <circle cx="220" cy="230" r="120" opacity="0.18"/>
+              <circle cx="220" cy="230" r="165" opacity="0.12"/>
+              <circle cx="220" cy="230" r="205" opacity="0.07"/>
+            </g>
+
+            <!-- Device group: gentle ambient float, paused entirely under
+                 prefers-reduced-motion (see .device-float in sections.css) -->
+            <g class="device-group device-float">
+              <!-- Sensor cone (device pointed slightly downward at a
+                   forehead, implied by direction only, no anatomy drawn) -->
+              <path class="device-cone" d="M180 195 L130 90 Q220 60 310 90 L260 195 Z" opacity="0.6"/>
+
+              <!-- Main body: single rounded silhouette (handle + housing
+                   in one continuous shape) to avoid seam artifacts -->
+              <path class="device-body" d="M150 195
+                       Q150 165 180 165
+                       L260 165
+                       Q290 165 290 195
+                       L290 330
+                       Q290 380 260 410
+                       L245 425
+                       Q245 470 215 470
+                       Q185 470 185 425
+                       L185 410
+                       Q150 380 150 330
+                       Z"
+                    fill="url(#deviceBody)"/>
+
+              <!-- Soft directional highlight for dimensionality -->
+              <path d="M160 190 Q160 172 182 172 L200 172 L188 400 Q165 378 160 335 Z"
+                    fill="url(#deviceHighlight)"/>
+
+              <!-- Display window -->
+              <rect class="device-display" x="178" y="200" width="124" height="72" rx="16" opacity="0.92"/>
+              <rect class="device-display-border" x="178" y="200" width="124" height="72" rx="16" fill="none" opacity="0.5"/>
+
+              <!-- Generic temperature glyph inside the display, no digits -->
+              <g transform="translate(220 236)">
+                <rect class="device-glyph-soft" x="-6" y="-22" width="12" height="34" rx="6"/>
+                <circle class="device-glyph-soft" cx="0" cy="16" r="11"/>
+                <rect class="device-glyph-strong" x="-3" y="-14" width="6" height="24" rx="3"/>
+                <circle class="device-glyph-strong" cx="0" cy="16" r="6"/>
+              </g>
+
+              <!-- Grip texture lines -->
+              <g class="device-grip-lines">
+                <line x1="198" y1="330" x2="232" y2="330"/>
+                <line x1="198" y1="345" x2="232" y2="345"/>
+                <line x1="198" y1="360" x2="232" y2="360"/>
+              </g>
+
+              <!-- Measure button -->
+              <circle class="device-button" cx="215" cy="180" r="14" opacity="0.9"/>
+              <circle class="device-button-ring" cx="215" cy="180" r="14" fill="none" opacity="0.4"/>
+            </g>
+
+            <!-- Small abstract sparkline, no numeric axis -->
+            <g class="device-sparkline" fill="none">
+              <path d="M60 470 L90 455 L115 468 L145 440 L175 460"/>
+            </g>
+          </svg>
+
+          <!-- Temperature-reading indicator chip -->
+          <div class="hero-chip hero-chip--temp reveal" style="--delay:560ms;">
+            <span class="hero-chip__icon hero-chip__icon--pulse" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <rect x="6" y="1" width="4" height="9" rx="2" fill="currentColor"/>
+                <circle cx="8" cy="12" r="3.5" fill="currentColor"/>
+              </svg>
+            </span>
+            <span>Temperature reading</span>
+          </div>
+
+          <!-- Patient monitoring signal chip -->
+          <div class="hero-chip hero-chip--signal reveal" style="--delay:680ms;">
+            <span class="hero-chip__icon hero-chip__icon--pulse" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M1 8h3l2-5 4 10 2-5h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span>Patient monitoring signal</span>
+          </div>
+
+          <!-- Connected-device nodes: reading -> sent -> reviewed -->
+          <div class="hero-nodes reveal" style="--delay:800ms;" aria-hidden="true">
+            <div class="hero-nodes__line"></div>
+            <div class="hero-node">
+              <span class="hero-node__dot"></span>
+              <span class="hero-node__label">Reading captured</span>
+            </div>
+            <div class="hero-node">
+              <span class="hero-node__dot"></span>
+              <span class="hero-node__label">Sent to OneCare RPM</span>
+            </div>
+            <div class="hero-node">
+              <span class="hero-node__dot"></span>
+              <span class="hero-node__label">Care team review</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     REMOTE MONITORING USE CASES SECTION
+     ============================================================ -->
+<section class="usecases section" aria-labelledby="usecases-heading">
+  <div class="container">
+
+    <div class="usecases__head reveal" style="--delay:0ms;">
+      <p class="eyebrow">Connected monitoring workflow</p>
+      <h2 class="h2" id="usecases-heading">Remote Monitoring Use Cases</h2>
+      <p class="body-lg usecases__intro">Temperature data collected at home can become part of a connected remote monitoring workflow, reviewed by the care team alongside a patient's other supported measurements.</p>
+    </div>
+
+    <!-- Desktop/laptop: curved node map. The stage has a fixed
+         aspect-ratio matching the connector SVG viewBox (1000x680) so
+         percentage-positioned cards map predictably onto viewBox
+         coordinates, keeping curve endpoints attached to cards without
+         any JS measurement. -->
+    <div class="usecases__stage" role="group" aria-label="How FORA IR42 temperature data flows into the OneCare RPM workflow">
+
+      <!-- Connector curves (decorative). Colors via classes, never
+           inline var() on SVG attributes. -->
+      <svg class="usecases__lines" viewBox="0 0 1000 680" fill="none" aria-hidden="true" preserveAspectRatio="none">
+        <path class="uc-line" data-line="postdischarge" d="M500 340 C 500 200, 500 160, 500 96"/>
+        <path class="uc-line" data-line="fever" d="M500 340 C 340 300, 210 260, 120 210"/>
+        <path class="uc-line" data-line="recovery" d="M500 340 C 660 300, 790 260, 880 210"/>
+        <path class="uc-line" data-line="chronic" d="M500 340 C 330 420, 240 500, 175 566"/>
+        <path class="uc-line" data-line="home" d="M500 340 C 670 420, 760 500, 825 566"/>
+      </svg>
+
+      <!-- Central hub -->
+      <div class="uc-hub reveal-scale" style="--delay:120ms;">
+        <span class="uc-hub__device" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+            <rect x="10" y="3" width="6" height="13" rx="3" fill="currentColor"/>
+            <circle cx="13" cy="19" r="5" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="uc-hub__title">FORA IR42</span>
+        <span class="uc-hub__flow">Temperature Data → OneCare RPM → Care Team</span>
+      </div>
+
+      <!-- Use-case cards. Each is a toggle button (tap-to-activate on
+           touch, hover/focus on pointer/keyboard). --x/--y position the
+           card center as a % of the stage. data-usecase pairs the card
+           with its connector line. -->
+      <button type="button" class="uc-card reveal" data-usecase="postdischarge" aria-pressed="false" style="--x:50%; --y:7%; --delay:220ms;">
+        <span class="uc-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 20v-5h6v5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="uc-card__title">Post-discharge temperature monitoring</span>
+        <span class="uc-card__desc">Temperature readings captured at home after a hospital stay.</span>
+      </button>
+
+      <button type="button" class="uc-card reveal" data-usecase="fever" aria-pressed="false" style="--x:12%; --y:31%; --delay:300ms;">
+        <span class="uc-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="17" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M12 6h4M12 9h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </span>
+        <span class="uc-card__title">Fever monitoring</span>
+        <span class="uc-card__desc">Ongoing temperature checks tracked over time.</span>
+      </button>
+
+      <button type="button" class="uc-card reveal" data-usecase="recovery" aria-pressed="false" style="--x:88%; --y:31%; --delay:380ms;">
+        <span class="uc-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M3 12h4l2-5 4 10 2-5h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="uc-card__title">Recovery monitoring</span>
+        <span class="uc-card__desc">Readings followed through a recovery period at home.</span>
+      </button>
+
+      <button type="button" class="uc-card reveal" data-usecase="chronic" aria-pressed="false" style="--x:17%; --y:86%; --delay:460ms;">
+        <span class="uc-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="uc-card__title">Chronic-care programs</span>
+        <span class="uc-card__desc">Temperature as one measure within a longer-term care plan.</span>
+      </button>
+
+      <button type="button" class="uc-card reveal" data-usecase="home" aria-pressed="false" style="--x:83%; --y:86%; --delay:540ms;">
+        <span class="uc-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 21v-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
+        </span>
+        <span class="uc-card__title">Home health monitoring</span>
+        <span class="uc-card__desc">Home-based readings shared with the care team between visits.</span>
+      </button>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CTA SECTION
+     ============================================================ -->
+<section class="cta section" aria-labelledby="cta-heading">
+  <div class="container">
+    <div class="cta__panel">
+      <!-- Decorative full logo-gradient sweep + dark scrim. The scrim
+           guarantees white text clears WCAG AA over every gradient stop
+           (the lighter magenta stops fail AA without it). -->
+      <div class="cta__bg" aria-hidden="true"></div>
+
+      <div class="cta__grid">
+
+        <div class="cta__text reveal" style="--delay:0ms;">
+          <h2 class="h2 cta__heading" id="cta-heading">Bring Remote Temperature Monitoring into OneCare</h2>
+          <p class="body-lg cta__desc">Connect temperature monitoring with your broader remote patient care workflow.</p>
+          <!-- Placeholder destination: replace with the real RPM demo
+               booking URL or form link once available. -->
+          <a href="#book-demo" class="btn btn-on-dark cta__btn">Book an RPM Demo</a>
+        </div>
+
+        <div class="cta__visual reveal" style="--delay:160ms;" aria-hidden="true">
+          <!-- Abstract 4-node vertical flow with a slow travelling pulse.
+               Not a clinical dashboard -- elegant connected nodes only.
+               Colors set via CSS classes (never inline var() on SVG). -->
+          <svg class="cta__flow" viewBox="0 0 240 380" fill="none">
+            <path class="cta-flow__path" d="M120 40 C 150 90, 90 130, 120 180 C 150 230, 90 270, 120 330"/>
+            <path class="cta-flow__pulse" d="M120 40 C 150 90, 90 130, 120 180 C 150 230, 90 270, 120 330"/>
+
+            <g class="cta-flow__node">
+              <circle cx="120" cy="40" r="9"/>
+            </g>
+            <g class="cta-flow__node">
+              <circle cx="120" cy="180" r="9"/>
+            </g>
+            <g class="cta-flow__node" style="--i:2;">
+              <circle cx="120" cy="180" r="9"/>
+            </g>
+            <g class="cta-flow__node">
+              <circle cx="120" cy="330" r="9"/>
+            </g>
+          </svg>
+
+          <!-- Node labels as HTML for crisp type + easy translation -->
+          <ul class="cta-flow__labels">
+            <li style="--row:1;">Temperature Device</li>
+            <li style="--row:2;">Temperature Data</li>
+            <li style="--row:3;">OneCare RPM</li>
+            <li style="--row:4;">Care Team</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>

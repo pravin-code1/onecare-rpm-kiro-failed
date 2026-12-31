@@ -1,0 +1,1019 @@
+/* ============================================================
+   RMC Website Inquiry Form - Custom Gravity Forms Styling (V7)
+   Matches the Royal Medical Center contact page design
+   ============================================================ */
+
+/* DM Sans font import */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
+
+/* ---- Global Font: Force DM Sans on ALL Elements ---- */
+.gform_wrapper,
+.gform_wrapper *,
+.gform_wrapper h1,
+.gform_wrapper h2,
+.gform_wrapper h3,
+.gform_wrapper .gform_title,
+.gform_wrapper .gfield_label,
+.gform_wrapper .gform-field-label,
+.gform_wrapper .gform_required_legend,
+.gform_wrapper input,
+.gform_wrapper select,
+.gform_wrapper textarea,
+.gform_wrapper button,
+.gform_wrapper label,
+.gform_wrapper span,
+.gform_wrapper p,
+.gform_wrapper div,
+.gform_wrapper ::placeholder,
+.iti,
+.iti * {
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+/* ---- Outer Wrapper (Gravity Forms auto-generated container) ---- */
+.gform_wrapper {
+  background: #ffffff !important;
+  border-radius: 16px !important;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08) !important;
+  --rmc-pad-x: 40px;
+  --rmc-pad-y: 35px;
+  --rmc-pad-bottom: 30px;
+  --rmc-row-gap: 24px;
+  --rmc-col-gap: 4%;
+  --rmc-btn-gap: 12px;
+  --rmc-submit-w: 150px;
+  --rmc-btn-h: 48px;
+
+  padding: var(--rmc-pad-y) var(--rmc-pad-x) var(--rmc-pad-bottom) !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  margin: 0 auto !important;
+}
+
+/* Heading area (title + required legend), sits above the form fields */
+.gform_wrapper .gform_heading {
+  text-align: center !important;
+  margin: 0 0 16px 0 !important;
+  padding: 0 !important;
+}
+
+.gform_wrapper .gform_title {
+  font-size: 26px !important;
+  font-weight: 700 !important;
+  color: #1a1a2e !important;
+  margin: 0 0 10px 0 !important;
+  text-align: center !important;
+}
+
+/* "* indicates required fields" legend - Matching design */
+.gform_wrapper .gform_heading .gform_required_legend,
+.gform_wrapper .gform_required_legend {
+  font-size: 14px !important;
+  color: #555555 !important;
+  display: block !important;
+  visibility: visible !important;
+  height: auto !important;
+  overflow: visible !important;
+  text-align: left !important;
+  margin: 8px 0 18px 0 !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+}
+
+.gform_wrapper .gform_required_legend .gfield_required,
+.gform_wrapper .gform_required_legend .rmc-req-star {
+  font-size: 14px !important;
+  color: #e74c3c !important;
+  font-weight: 700 !important;
+}
+
+/* ---- Form Container ---- */
+.rmc-inquiry-form {
+  background: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+}
+
+/* Override Gravity Forms Default Grid to use Flexbox */
+.rmc-inquiry-form .gform_fields {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: var(--rmc-row-gap) var(--rmc-col-gap) !important;
+}
+
+.rmc-inquiry-form .gfield {
+  width: 100% !important;
+  margin-bottom: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* Half Width Fields (First Name, Last Name, Email, Phone, Gender, Time) */
+.rmc-inquiry-form .rmc-firstname-field,
+.rmc-inquiry-form .rmc-lastname-field,
+.rmc-inquiry-form .rmc-email-field,
+.rmc-inquiry-form .rmc-phone-field,
+.rmc-inquiry-form .rmc-gender-field,
+.rmc-inquiry-form .rmc-time-field {
+  width: 48% !important;
+}
+
+/* ---- Field Labels ---- */
+.rmc-inquiry-form .gfield_label,
+.rmc-inquiry-form .gform-field-label {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #1a1a2e !important;
+  margin-bottom: 8px !important;
+  display: block !important;
+}
+
+/* ---- Sub Labels (First Name, Last Name) ---- */
+.rmc-inquiry-form .ginput_container label,
+.rmc-inquiry-form .name_first label,
+.rmc-inquiry-form .name_last label {
+  display: none !important;
+}
+
+/* ---- Last Name label casing fix ---- */
+.rmc-inquiry-form .rmc-lastname-field .gfield_label {
+  text-transform: capitalize !important;
+}
+
+/* ---- Text Inputs ---- */
+.rmc-inquiry-form input[type="text"],
+.rmc-inquiry-form input[type="email"],
+.rmc-inquiry-form input[type="tel"],
+.rmc-inquiry-form select {
+  width: 100% !important;
+  height: 48px !important;
+  padding: 12px 16px !important;
+  border: 1.5px solid #e0e0e0 !important;
+  border-radius: 8px !important;
+  font-size: 15px !important;
+  line-height: 1.2 !important;
+  color: #333 !important;
+  background: #fff !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+  outline: none !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+}
+
+/* Reset Gravity Forms' input wrapper */
+.rmc-inquiry-form .ginput_container {
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: normal !important;
+}
+
+/* ============================================================
+   PHONE FIELD: Figma 1:1 Pixel-Perfect Styling
+   Pill button [ (🇬🇧) v | ] + Dial Code [ +44 ] + Input
+   ============================================================ */
+.rmc-inquiry-form .rmc-phone-field .iti {
+  display: block !important;
+  width: 100% !important;
+  position: relative !important;
+}
+
+.rmc-inquiry-form .rmc-phone-field .iti input[type="tel"],
+.rmc-inquiry-form .rmc-phone-field .iti input[type="text"] {
+  height: 48px !important;
+  border: 1.5px solid #e0e0e0 !important;
+  border-radius: 8px !important;
+  box-sizing: border-box !important;
+  padding-left: 122px !important; /* Dynamically refined by JS based on dial code */
+  background: #ffffff !important;
+  color: #1e293b !important;
+  font-family: 'DM Sans', sans-serif !important;
+  font-size: 15px !important;
+  line-height: normal !important;
+}
+
+/* Position pill neatly inside input borders */
+.rmc-inquiry-form .rmc-phone-field .iti__flag-container {
+  top: 1.5px !important;
+  bottom: 1.5px !important;
+  left: 1.5px !important;
+  padding: 0 !important;
+  position: absolute !important;
+  z-index: 5 !important;
+}
+
+/* Pill Button (Flag + Chevron) */
+.rmc-inquiry-form .rmc-phone-field .iti__selected-flag {
+  width: 66px !important;
+  height: 45px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  padding: 0 !important;
+  background: #f8fafc !important;
+  border-right: 1.5px solid #e2e8f0 !important;
+  border-top-left-radius: 6.5px !important;
+  border-bottom-left-radius: 6.5px !important;
+  box-sizing: border-box !important;
+  cursor: pointer !important;
+  outline: none !important;
+  transition: background-color 0.2s ease !important;
+}
+
+.rmc-inquiry-form .rmc-phone-field .iti__selected-flag:hover {
+  background: #f1f5f9 !important;
+}
+
+/* Circular Flag Badge (22px round circle with subtle shadow) */
+.rmc-inquiry-form .rmc-phone-field .iti__selected-flag .iti__flag {
+  width: 22px !important;
+  height: 22px !important;
+  border-radius: 50% !important;
+  background-size: cover !important;
+  background-position: center !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15) !important;
+  flex-shrink: 0 !important;
+  order: 1 !important;
+  margin: 0 !important;
+}
+
+/* Default Circular UK Flag (Union Jack) matching Figma */
+.rmc-inquiry-form .rmc-phone-field .iti__selected-flag .iti__flag.iti__gb {
+  background-image: url("https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/gb.svg") !important;
+}
+
+/* Sleek dropdown chevron 'v' matching Figma */
+.rmc-inquiry-form .rmc-phone-field .iti__arrow {
+  border: none !important;
+  width: 8px !important;
+  height: 5px !important;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5' viewBox='0 0 8 5' fill='none'%3E%3Cpath d='M1 1L4 4L7 1' stroke='%2364748B' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center !important;
+  background-size: contain !important;
+  order: 2 !important;
+  margin: 0 !important;
+}
+
+.rmc-inquiry-form .rmc-phone-field .iti__arrow::after {
+  display: none !important;
+}
+
+/* Dial Code (+44, etc.) placed inside input to the right of the pill */
+.rmc-inquiry-form .rmc-phone-field .iti__selected-dial-code {
+  position: absolute !important;
+  left: 76px !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  line-height: 45px !important;
+  font-family: 'DM Sans', sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  color: #334155 !important;
+  pointer-events: none !important;
+  white-space: nowrap !important;
+}
+
+/* Dropdown list styling */
+.iti__country-list {
+  border-radius: 8px !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12) !important;
+  border: 1px solid #e2e8f0 !important;
+  font-family: 'DM Sans', sans-serif !important;
+}
+.iti__country-list .iti__flag {
+  border-radius: 2px !important;
+  width: 20px !important;
+  height: 14px !important;
+}
+
+.rmc-inquiry-form input[type="text"]:focus,
+.rmc-inquiry-form input[type="email"]:focus,
+.rmc-inquiry-form input[type="tel"]:focus {
+  border-color: #00a4e4 !important;
+  box-shadow: 0 0 0 3px rgba(0, 164, 228, 0.1) !important;
+}
+
+.rmc-inquiry-form input::placeholder {
+  color: #aaa !important;
+  font-size: 14px !important;
+}
+
+/* ---- Name Field (side by side) ---- */
+.rmc-inquiry-form .rmc-name-field .ginput_complex {
+  display: flex !important;
+  gap: 4% !important;
+}
+
+.rmc-inquiry-form .rmc-name-field .ginput_complex > span {
+  flex: 1 !important;
+  width: 48% !important;
+}
+
+/* ---- Required Asterisk Fix ---- */
+.rmc-inquiry-form .gfield_required {
+  color: #e74c3c !important;
+  font-weight: 700 !important;
+  font-size: 0 !important;
+}
+.rmc-inquiry-form .gfield_required::before {
+  content: "*" !important;
+  font-size: 14px !important;
+}
+.rmc-inquiry-form .gfield_required .gfield_required::before {
+  content: none !important;
+}
+
+/* ============================================================
+   HIDE NATIVE RADIO BUTTONS
+   ============================================================ */
+.rmc-inquiry-form .rmc-gender-field input[type="radio"],
+.rmc-inquiry-form .rmc-time-field input[type="radio"],
+.rmc-inquiry-form .rmc-programs-field input[type="radio"],
+.rmc-inquiry-form .rmc-referral-field input[type="radio"],
+.rmc-inquiry-form .rmc-icon-select input[type="radio"] {
+  display: none !important;
+}
+
+/* ============================================================
+   TOGGLE BUTTON STYLES (Gender & Preferred Time)
+   ============================================================ */
+.rmc-inquiry-form .rmc-toggle-buttons .gfield_radio,
+.rmc-inquiry-form .rmc-toggle-buttons .ginput_container_radio {
+  display: flex !important;
+  flex-direction: row !important;
+  gap: 8px !important;
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.rmc-inquiry-form .rmc-toggle-buttons .gchoice {
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+}
+
+/* ---- Vertical divider between Gender and Preferred Time ---- */
+.rmc-inquiry-form .rmc-time-field {
+  position: relative !important;
+}
+
+.rmc-inquiry-form .rmc-time-field::before {
+  content: "" !important;
+  position: absolute !important;
+  left: -8%;
+  top: 4px !important;
+  bottom: 4px !important;
+  width: 1px !important;
+  background: #e0e0e0 !important;
+}
+
+/* Style the label to look like a button */
+.rmc-inquiry-form .rmc-toggle-buttons label {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  padding: 9px 20px !important;
+  border: 1.5px solid #e0e0e0 !important;
+  border-radius: 20px !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #555 !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  background: #fff !important;
+  white-space: nowrap !important;
+  margin: 0 !important;
+  max-width: none !important;
+}
+
+.rmc-inquiry-form .rmc-toggle-buttons label:hover {
+  border-color: #00a4e4 !important;
+  color: #00a4e4 !important;
+}
+
+/* ACTIVE STATE FOR TOGGLE BUTTONS */
+.rmc-inquiry-form .rmc-gender-field input[type="radio"]:checked + label,
+.rmc-inquiry-form .rmc-gender-field input[type="radio"]:checked ~ label,
+.rmc-inquiry-form .rmc-time-field input[type="radio"]:checked + label,
+.rmc-inquiry-form .rmc-time-field input[type="radio"]:checked ~ label {
+  background-color: #00a4e4 !important;
+  color: #ffffff !important;
+  border-color: #00a4e4 !important;
+}
+
+/* ---- Gender icons & font bold (♂ Male & ♀ Female) ---- */
+.rmc-inquiry-form .rmc-gender-field label {
+  font-weight: 700 !important;
+  font-size: 15px !important;
+}
+
+.rmc-inquiry-form .rmc-gender-field .gchoice:first-child label::before {
+  content: "♂" !important;
+  font-size: 18px !important;
+  font-weight: 900 !important;
+  -webkit-text-stroke: 0.6px currentColor !important;
+  display: inline-block !important;
+  line-height: 1 !important;
+}
+
+.rmc-inquiry-form .rmc-gender-field .gchoice:last-child label::before {
+  content: "♀" !important;
+  font-size: 18px !important;
+  font-weight: 900 !important;
+  -webkit-text-stroke: 0.6px currentColor !important;
+  display: inline-block !important;
+  line-height: 1 !important;
+}
+
+/* ============================================================
+   PROGRAM CARD STYLES (Weight Loss, TRT/HRT, Peptides)
+   ============================================================ */
+.rmc-inquiry-form .rmc-card-select .gfield_radio,
+.rmc-inquiry-form .rmc-card-select .ginput_container_radio {
+  display: flex !important;
+  flex-direction: row !important;
+  gap: 16px !important;
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.rmc-inquiry-form .rmc-card-select .gchoice {
+  flex: 1 !important;
+  margin: 0 !important;
+}
+
+.rmc-inquiry-form .rmc-card-select .ginput_container_radio > .gfield_radio {
+  flex: 1 1 100% !important;
+  width: 100% !important;
+}
+
+.rmc-inquiry-form .rmc-card-select label {
+  display: flex !important;
+  flex-direction: column !important;
+  padding: 14px 16px !important;
+  border: 1.5px solid #e0e0e0 !important;
+  border-radius: 10px !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  color: #1a1a2e !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  background: #fff !important;
+  min-height: 60px !important;
+  margin: 0 !important;
+  max-width: none !important;
+}
+
+.rmc-inquiry-form .rmc-card-select label:hover {
+  border-color: #00a4e4 !important;
+  box-shadow: 0 2px 8px rgba(0, 164, 228, 0.12) !important;
+}
+
+/* ACTIVE STATE FOR PROGRAM CARDS */
+.rmc-inquiry-form .rmc-programs-field input[type="radio"]:checked + label,
+.rmc-inquiry-form .rmc-programs-field input[type="radio"]:checked ~ label {
+  border-color: #00a4e4 !important;
+  background: rgba(0, 164, 228, 0.04) !important;
+  box-shadow: 0 2px 12px rgba(0, 164, 228, 0.15) !important;
+}
+
+/* Program descriptions */
+.rmc-inquiry-form .rmc-programs-field .gchoice:nth-child(1) label::after {
+  content: "Structured weight management" !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  color: #888 !important;
+  margin-top: 4px !important;
+}
+
+.rmc-inquiry-form .rmc-programs-field .gchoice:nth-child(2) label::after {
+  content: "Hormone replacement therapy" !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  color: #888 !important;
+  margin-top: 4px !important;
+}
+
+.rmc-inquiry-form .rmc-programs-field .gchoice:nth-child(3) label::after {
+  content: "Peptide therapy protocols" !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  color: #888 !important;
+  margin-top: 4px !important;
+}
+
+/* ============================================================
+   REFERRAL SOURCE STYLES (How did you hear about us?)
+   ============================================================ */
+.rmc-inquiry-form .rmc-icon-select .gfield_label,
+.rmc-inquiry-form .rmc-referral-field .gfield_label {
+  color: #1a1a2e !important;
+  font-weight: 600 !important;
+}
+
+.rmc-inquiry-form .rmc-icon-select .gfield_radio,
+.rmc-inquiry-form .rmc-icon-select .ginput_container_radio,
+.rmc-inquiry-form .rmc-referral-field .gfield_radio,
+.rmc-inquiry-form .rmc-referral-field .ginput_container_radio {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 14px 16px !important;
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  width: 100% !important;
+  justify-items: stretch !important;
+  align-items: stretch !important;
+}
+
+.rmc-inquiry-form .rmc-icon-select .ginput_container_radio > .gfield_radio,
+.rmc-inquiry-form .rmc-referral-field .ginput_container_radio > .gfield_radio {
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+}
+
+.rmc-inquiry-form .rmc-icon-select .gchoice,
+.rmc-inquiry-form .rmc-referral-field .gchoice {
+  display: block !important;
+  margin: 0 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  justify-self: stretch !important;
+  align-self: stretch !important;
+}
+
+.rmc-inquiry-form .rmc-icon-select label,
+.rmc-inquiry-form .rmc-referral-field label {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12px !important;
+  padding: 10px 16px !important;
+  border: 1.5px solid #e0e0e0 !important;
+  border-radius: 12px !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  color: #1a1a2e !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  background: #fff !important;
+  margin: 0 !important;
+  max-width: none !important;
+  width: 100% !important;
+  min-height: 58px !important;
+  box-sizing: border-box !important;
+  justify-self: stretch !important;
+  align-self: stretch !important;
+  white-space: nowrap !important;
+}
+
+.rmc-inquiry-form .rmc-icon-select label:hover,
+.rmc-inquiry-form .rmc-referral-field label:hover {
+  border-color: #00a4e4 !important;
+}
+
+/* ACTIVE STATE FOR REFERRAL SOURCES */
+.rmc-inquiry-form .rmc-referral-field input[type="radio"]:checked + label,
+.rmc-inquiry-form .rmc-referral-field input[type="radio"]:checked ~ label,
+.rmc-inquiry-form .rmc-icon-select input[type="radio"]:checked + label,
+.rmc-inquiry-form .rmc-icon-select input[type="radio"]:checked ~ label {
+  border-color: #00a4e4 !important;
+  background: rgba(0, 164, 228, 0.04) !important;
+  box-shadow: 0 1px 6px rgba(0, 164, 228, 0.15) !important;
+}
+
+/* ---- High Resolution Social Media Icons (32px) ---- */
+.rmc-inquiry-form .rmc-icon-select label::before,
+.rmc-inquiry-form .rmc-referral-field label::before {
+  content: "" !important;
+  display: inline-block !important;
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  background-size: contain !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  flex-shrink: 0 !important;
+}
+
+/* 1. Facebook Icon (Official blue circle badge) */
+.rmc-inquiry-form .rmc-icon-select .gchoice:nth-child(1) label::before,
+.rmc-inquiry-form .rmc-referral-field .gchoice:nth-child(1) label::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%231877F2'/%3E%3Cpath fill='%23ffffff' d='M21.5 16.5h-3.5v11.5h-4.8V16.5H11v-4.1h2.2V9.8c0-3 1.8-4.8 4.6-4.8 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.8v2.4h3.7l-.5 4.1z'/%3E%3C/svg%3E") !important;
+}
+
+/* 2. Instagram Icon (Authentic 45deg sunset gradient + clean white camera) */
+.rmc-inquiry-form .rmc-icon-select .gchoice:nth-child(2) label::before,
+.rmc-inquiry-form .rmc-referral-field .gchoice:nth-child(2) label::before {
+  border-radius: 9px !important;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect x='7.5' y='7.5' width='21' height='21' rx='5.5' fill='none' stroke='%23ffffff' stroke-width='2'/%3E%3Ccircle cx='18' cy='18' r='5' fill='none' stroke='%23ffffff' stroke-width='2'/%3E%3Ccircle cx='23.5' cy='12.5' r='1.3' fill='%23ffffff'/%3E%3C/svg%3E") center / contain no-repeat,
+              linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%) center / cover no-repeat !important;
+}
+
+/* 3. TikTok Icon (Official standalone 3D note on transparent background) */
+.rmc-inquiry-form .rmc-icon-select .gchoice:nth-child(3) label::before,
+.rmc-inquiry-form .rmc-referral-field .gchoice:nth-child(3) label::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2325F4EE' d='M23.5 10.3a7.3 7.3 0 01-4.7-3.9v13.4a6.8 6.8 0 11-6.8-6.8c.6 0 1.2.1 1.7.2V16a4 4 0 102.3 3.8V4.5h2.8a7.3 7.3 0 004.7 4.7v1.1z'/%3E%3Cpath fill='%23FE2C55' d='M22.5 9.3a7.3 7.3 0 01-4.7-3.9v13.4a6.8 6.8 0 11-6.8-6.8c.6 0 1.2.1 1.7.2V15a4 4 0 102.3 3.8V3.5h2.8a7.3 7.3 0 004.7 4.7v1.1z'/%3E%3Cpath fill='%23000000' d='M23 9.8a7.3 7.3 0 01-4.7-3.9v13.4a6.8 6.8 0 11-6.8-6.8c.6 0 1.2.1 1.7.2V15.5a4 4 0 102.3 3.8V4h2.8a7.3 7.3 0 004.7 4.7v1.1z'/%3E%3C/svg%3E") !important;
+}
+
+/* 4. Google Icon (Official 4-color 'G' logo) */
+.rmc-inquiry-form .rmc-icon-select .gchoice:nth-child(4) label::before,
+.rmc-inquiry-form .rmc-referral-field .gchoice:nth-child(4) label::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%234285F4' d='M30.08 16.33c0-1.04-.09-2.04-.27-3H16v5.68h7.89c-.34 1.83-1.37 3.38-2.92 4.42v3.67h4.73c2.77-2.55 4.38-6.31 4.38-10.77z'/%3E%3Cpath fill='%2334A853' d='M16 30.67c3.96 0 7.28-1.31 9.71-3.55l-4.73-3.67c-1.31.88-2.99 1.4-4.98 1.4-3.83 0-7.07-2.59-8.23-6.07H2.88v3.79C5.35 27.44 10.32 30.67 16 30.67z'/%3E%3Cpath fill='%23FBBC05' d='M7.77 18.78c-.3-.88-.47-1.82-.47-2.78s.17-1.9.47-2.78V9.43H2.88C1.88 11.42 1.33 13.65 1.33 16s.55 4.58 1.55 6.57l4.89-3.79z'/%3E%3Cpath fill='%23EA4335' d='M16 6.82c2.15 0 4.09.74 5.61 2.2l4.21-4.21C23.27 2.47 19.95 1.33 16 1.33 10.32 1.33 5.35 4.56 2.88 9.43l4.89 3.79c1.16-3.48 4.4-6.4 8.23-6.4z'/%3E%3C/svg%3E") !important;
+}
+
+/* 5. Friend/Family Icon (Clean parents + child outline with celebration rays) */
+.rmc-inquiry-form .rmc-icon-select .gchoice:nth-child(5) label::before,
+.rmc-inquiry-form .rmc-referral-field .gchoice:nth-child(5) label::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%234a4a4a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10' cy='11' r='3.2'/%3E%3Ccircle cx='22' cy='11' r='3.2'/%3E%3Ccircle cx='16' cy='18' r='2.8'/%3E%3Cpath d='M4.5 22.5c0-3.3 2.5-6 5.5-6s5.5 2.7 5.5 6'/%3E%3Cpath d='M16.5 22.5c0-3.3 2.5-6 5.5-6s5.5 2.7 5.5 6'/%3E%3Cpath d='M11.5 28c0-2.5 2-4.5 4.5-4.5s4.5 2 4.5 4.5'/%3E%3Cline x1='16' y1='3' x2='16' y2='5.5'/%3E%3Cline x1='12' y1='4' x2='13.5' y2='6.2'/%3E%3Cline x1='20' y1='4' x2='18.5' y2='6.2'/%3E%3C/svg%3E") !important;
+}
+
+/* 6. Other (No icon) */
+.rmc-inquiry-form .rmc-icon-select .gchoice:nth-child(6) label::before,
+.rmc-inquiry-form .rmc-referral-field .gchoice:nth-child(6) label::before {
+  display: none !important;
+}
+
+/* ============================================================
+   CLEAR ALL BUTTON & SUBMIT ALIGNMENT FIX
+   ============================================================ */
+.rmc-inquiry-form {
+  position: relative !important;
+  padding-bottom: calc(var(--rmc-btn-h) + 24px) !important;
+}
+
+.rmc-inquiry-form .rmc-clear-btn-wrapper {
+  position: absolute !important;
+  bottom: 0 !important;
+  left: auto !important;
+  right: calc(var(--rmc-submit-w) + var(--rmc-btn-gap)) !important;
+  width: auto !important;
+  margin: 0 !important;
+  z-index: 10 !important;
+}
+
+.rmc-clear-all-btn {
+  display: inline-block !important;
+  padding: 12px 36px !important;
+  background: #fff !important;
+  color: #333 !important;
+  border: 1.5px solid #e0e0e0 !important;
+  border-radius: 25px !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  margin: 0 !important;
+}
+
+.rmc-clear-all-btn:hover {
+  border-color: #999 !important;
+  background: #f9f9f9 !important;
+}
+
+.rmc-inquiry-form .gform_footer {
+  position: absolute !important;
+  bottom: 0 !important;
+  right: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: auto !important;
+}
+
+.rmc-inquiry-form .gform_footer input[type="submit"],
+.rmc-inquiry-form .gform_button {
+  background: #00a4e4 !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 25px !important;
+  padding: 12px 42px !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: all 0.25s ease !important;
+  box-shadow: 0 3px 10px rgba(0, 164, 228, 0.3) !important;
+  margin: 0 !important;
+  min-width: var(--rmc-submit-w) !important;
+}
+
+.rmc-inquiry-form .gform_footer input[type="submit"]:hover,
+.rmc-inquiry-form .gform_button:hover {
+  background: #0090cc !important;
+  box-shadow: 0 4px 16px rgba(0, 164, 228, 0.4) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* ============================================================
+   ERROR STYLES
+   ============================================================ */
+.rmc-inquiry-form .gfield_error input {
+  border-color: #e74c3c !important;
+}
+
+.rmc-inquiry-form .validation_message {
+  color: #e74c3c !important;
+  font-size: 13px !important;
+  margin-top: 4px !important;
+}
+
+/* ============================================================
+   RESPONSIVE STYLES
+   ============================================================ */
+
+/* ---- 1. Narrow card, still a desktop viewport ---- */
+@media (max-width: 1200px) {
+  .gform_wrapper {
+    --rmc-pad-x: 28px;
+    --rmc-row-gap: 20px;
+  }
+
+  .rmc-inquiry-form .rmc-icon-select label,
+  .rmc-inquiry-form .rmc-referral-field label {
+    white-space: normal !important;
+    text-align: center !important;
+    padding: 10px 6px !important;
+    line-height: 1.25 !important;
+  }
+
+  .rmc-inquiry-form .rmc-card-select label {
+    padding: 12px 12px !important;
+  }
+
+  .rmc-inquiry-form .rmc-card-select .gfield_radio,
+  .rmc-inquiry-form .rmc-card-select .ginput_container_radio {
+    gap: 12px !important;
+  }
+}
+
+/* ---- 2. Tablet ---- */
+@media (max-width: 1024px) {
+  .gform_wrapper {
+    --rmc-pad-x: 26px;
+    --rmc-pad-y: 28px;
+    --rmc-row-gap: 20px;
+    --rmc-col-gap: 3%;
+  }
+
+  .gform_wrapper .gform_title {
+    font-size: 22px !important;
+  }
+
+  .rmc-inquiry-form .rmc-firstname-field,
+  .rmc-inquiry-form .rmc-lastname-field,
+  .rmc-inquiry-form .rmc-email-field,
+  .rmc-inquiry-form .rmc-phone-field,
+  .rmc-inquiry-form .rmc-gender-field,
+  .rmc-inquiry-form .rmc-time-field {
+    width: 48.5% !important;
+  }
+}
+
+/* ---- 3. Phone ---- */
+@media (max-width: 767px) {
+  .gform_wrapper {
+    --rmc-pad-x: 20px;
+    --rmc-pad-y: 24px;
+    --rmc-pad-bottom: 24px;
+    --rmc-row-gap: 18px;
+    --rmc-col-gap: 0%;
+  }
+
+  .gform_wrapper .gform_title {
+    font-size: 20px !important;
+  }
+
+  .rmc-inquiry-form .rmc-firstname-field,
+  .rmc-inquiry-form .rmc-lastname-field,
+  .rmc-inquiry-form .rmc-email-field,
+  .rmc-inquiry-form .rmc-phone-field,
+  .rmc-inquiry-form .rmc-gender-field,
+  .rmc-inquiry-form .rmc-time-field {
+    width: 100% !important;
+  }
+
+  .rmc-inquiry-form .rmc-name-field .ginput_complex {
+    flex-direction: column !important;
+    gap: 16px !important;
+  }
+
+  .rmc-inquiry-form .rmc-name-field .ginput_complex > span {
+    width: 100% !important;
+  }
+
+  .rmc-inquiry-form .rmc-time-field::before {
+    display: none !important;
+  }
+
+  .rmc-inquiry-form .rmc-card-select .gfield_radio,
+  .rmc-inquiry-form .rmc-card-select .ginput_container_radio {
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+
+  .rmc-inquiry-form .rmc-card-select label {
+    min-height: 0 !important;
+  }
+
+  .rmc-inquiry-form .rmc-icon-select .gfield_radio,
+  .rmc-inquiry-form .rmc-icon-select .ginput_container_radio,
+  .rmc-inquiry-form .rmc-referral-field .gfield_radio,
+  .rmc-inquiry-form .rmc-referral-field .ginput_container_radio {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+  }
+
+  .rmc-inquiry-form {
+    padding-bottom: 0 !important;
+  }
+
+  .rmc-inquiry-form .rmc-clear-btn-wrapper {
+    position: static !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: 100% !important;
+    margin: 4px 0 0 0 !important;
+  }
+
+  .rmc-clear-all-btn {
+    width: 100% !important;
+  }
+
+  .rmc-inquiry-form .gform_footer,
+  .rmc-inquiry-form .gform-footer {
+    position: static !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: 100% !important;
+    margin: 12px 0 0 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  #gform_submit_button_1,
+  .gform_wrapper .rmc-inquiry-form [id^="gform_submit_button"],
+  .gform_wrapper .rmc-inquiry-form .gform_footer.gform_footer.gform_footer input[type="submit"],
+  .gform_wrapper .rmc-inquiry-form .gform_footer.gform_footer.gform_footer .gform_button,
+  .gform_wrapper .rmc-inquiry-form .gform-footer.gform-footer.gform-footer input[type="submit"] {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    flex: 1 1 100% !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    float: none !important;
+    align-self: stretch !important;
+  }
+}
+
+/* ---- 4. Small phones ---- */
+@media (max-width: 400px) {
+  .rmc-inquiry-form .rmc-icon-select .gfield_radio,
+  .rmc-inquiry-form .rmc-icon-select .ginput_container_radio,
+  .rmc-inquiry-form .rmc-referral-field .gfield_radio,
+  .rmc-inquiry-form .rmc-referral-field .ginput_container_radio {
+    grid-template-columns: 1fr !important;
+  }
+
+  .rmc-inquiry-form .rmc-icon-select label,
+  .rmc-inquiry-form .rmc-referral-field label {
+    justify-content: flex-start !important;
+    padding-left: 14px !important;
+  }
+}
+</style>
+
+<!-- 3. International Telephone Input Library Script -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/js/intlTelInput.min.js"></script>
+
+<!-- 4. Automatic Enhancements (Legend, Circular UK Flag +44 default, Placeholder cleanup) -->
+<script>
+(function() {
+  function setupRmcForm() {
+    // 1. Ensure required legend ("*" indicates required fields) is present below heading
+    var heading = document.querySelector('.gform_wrapper .gform_heading, .rmc-inquiry-form .gform_heading');
+    var existingLegend = document.querySelector('.gform_required_legend');
+    if (heading && !existingLegend) {
+      var legendDiv = document.createElement('div');
+      legendDiv.className = 'gform_required_legend';
+      legendDiv.innerHTML = '<span class="rmc-req-star">"*"</span> indicates required fields';
+      heading.appendChild(legendDiv);
+    }
+
+    // 2. Initialize Phone Field with Circular UK Flag (🇬🇧) & +44 matching Figma
+    var phoneInput = document.querySelector('.rmc-phone-field input[type="tel"], .rmc-phone-field input[type="text"], .ginput_container_phone input');
+    if (phoneInput && window.intlTelInput) {
+      // Clear placeholder / autofill dial codes if unedited
+      if (!phoneInput.value || phoneInput.value.trim() === '+91' || phoneInput.value.trim() === '+44') {
+        phoneInput.value = '';
+      }
+      phoneInput.placeholder = "(000) 000-0000";
+
+      // If already initialized, destroy to apply fresh settings
+      if (window.intlTelInputGlobals) {
+        var existing = window.intlTelInputGlobals.getInstance(phoneInput);
+        if (existing) {
+          existing.destroy();
+        }
+      }
+
+      var iti = window.intlTelInput(phoneInput, {
+        initialCountry: "gb", // UK default (🇬🇧) matching Figma
+        separateDialCode: true,
+        preferredCountries: ["gb", "us", "in", "ae"],
+        utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/js/utils.js"
+      });
+
+      // Force UK country on init matching Figma design
+      if (iti && iti.setCountry) {
+        iti.setCountry("gb");
+      }
+
+      function updatePhonePadding() {
+        var dialCodeEl = phoneInput.closest('.rmc-phone-field, .gfield').querySelector('.iti__selected-dial-code');
+        if (dialCodeEl) {
+          var dialWidth = dialCodeEl.offsetWidth || 30;
+          // Pill is 66px + 10px gap + dialWidth + 10px gap
+          var pad = 76 + dialWidth + 10;
+          phoneInput.style.setProperty('padding-left', pad + 'px', 'important');
+        }
+      }
+
+      phoneInput.addEventListener('countrychange', function() {
+        var countryData = iti.getSelectedCountryData();
+        var flagEl = phoneInput.closest('.rmc-phone-field, .gfield').querySelector('.iti__selected-flag .iti__flag');
+        if (flagEl && countryData && countryData.iso2) {
+          flagEl.style.backgroundImage = 'url(https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/' + countryData.iso2.toLowerCase() + '.svg)';
+          flagEl.style.backgroundSize = 'cover';
+        }
+        setTimeout(updatePhonePadding, 20);
+      });
+
+      // 10-Digit Restriction & Formatting matching (000) 000-0000
+      phoneInput.addEventListener('input', function(e) {
+        var raw = this.value.replace(/\D/g, '');
+        if (raw.length > 10) {
+          raw = raw.substring(0, 10);
+        }
+        
+        var formatted = '';
+        if (raw.length === 0) {
+          formatted = '';
+        } else if (raw.length <= 3) {
+          formatted = raw;
+        } else if (raw.length <= 6) {
+          formatted = '(' + raw.substring(0, 3) + ') ' + raw.substring(3);
+        } else {
+          formatted = '(' + raw.substring(0, 3) + ') ' + raw.substring(3, 6) + '-' + raw.substring(6, 10);
+        }
+        this.value = formatted;
+      });
+
+      phoneInput.addEventListener('keydown', function(e) {
+        if ([46, 8, 9, 27, 13].indexOf(e.keyCode) !== -1 ||
+            (e.keyCode === 65 && (e.ctrlKey || e.metaKey)) ||
+            (e.keyCode === 67 && (e.ctrlKey || e.metaKey)) ||
+            (e.keyCode === 86 && (e.ctrlKey || e.metaKey)) ||
+            (e.keyCode === 88 && (e.ctrlKey || e.metaKey)) ||
+            (e.keyCode >= 35 && e.keyCode <= 39)) {
+          return;
+        }
+        // Block non-digits
+        if ((e.shiftKey || (e.keyCode < 48 || e.keyCode > 57)) && (e.keyCode < 96 || e.keyCode > 105)) {
+          e.preventDefault();
+          return;
+        }
+        var raw = this.value.replace(/\D/g, '');
+        if (raw.length >= 10 && !window.getSelection().toString()) {
+          e.preventDefault();
+        }
+      });
+
+      setTimeout(updatePhonePadding, 50);
+      setTimeout(updatePhonePadding, 250);
+      setTimeout(updatePhonePadding, 600);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setupRmcForm);
+  } else {
+    setupRmcForm();
+  }
+
+  if (window.jQuery) {
+    jQuery(document).on('gform_post_render', setupRmcForm);
+  }
+
+  // Backup timers
+  setTimeout(setupRmcForm, 250);
+  setTimeout(setupRmcForm, 800);
+})();
+</script>

@@ -1,0 +1,633 @@
+/*
+  sections.css
+  ------------
+  Page-specific section styles: Hero, Remote Monitoring Use Cases, CTA.
+  Sections are added incrementally task by task; each section is marked
+  with a header comment. Relies on tokens.css (design tokens) and
+  base.css (reset, type scale, .container, .btn, .reveal primitives).
+*/
+
+/* ============================================================
+   HERO
+   ============================================================ */
+
+.hero {
+  position: relative;
+  /* Light healthcare background with a soft, brand-tinted radial wash.
+     No dark backgrounds, no harsh gradients -- generous whitespace. */
+  background:
+    radial-gradient(circle at 82% 18%, var(--oc-primary-soft) 0%, transparent 58%),
+    radial-gradient(circle at 12% 85%, var(--oc-primary-softer) 0%, transparent 55%),
+    var(--oc-surface);
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas:
+    "text   visual"
+    "cta    visual";
+  align-items: center;
+  column-gap: clamp(32px, 5vw, 96px);
+  row-gap: var(--space-lg);
+}
+
+.hero__text {
+  grid-area: text;
+}
+
+.hero__cta-wrap {
+  grid-area: cta;
+}
+
+.hero__visual {
+  grid-area: visual;
+  display: flex;
+  justify-content: center;
+}
+
+.hero__eyebrow {
+  margin-bottom: var(--space-sm);
+}
+
+.hero__heading {
+  margin-bottom: var(--space-md);
+}
+
+.hero__body p + p {
+  margin-top: var(--space-sm);
+}
+
+/* Positioning stage for the FORA IR42 illustration + monitoring accent
+   chips. Fixed aspect-ratio reserves the exact space the artwork needs
+   so nothing shifts as chips/rings are added. */
+.hero__visual-inner {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  aspect-ratio: 4 / 5;
+}
+
+/* ---- Device illustration (inline SVG, fills the stage) ---- */
+.device-illustration {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Gradient stops: set via CSS classes rather than inline stop-color
+   attributes, since var() support on the inline attribute is
+   inconsistent across browsers. CSS properties always resolve var(). */
+.stop-primary-alt { stop-color: var(--oc-primary-alt); }
+.stop-primary { stop-color: var(--oc-primary); }
+.stop-secondary { stop-color: var(--oc-secondary); }
+.stop-white-35 { stop-color: #FFFFFF; stop-opacity: 0.35; }
+.stop-white-0 { stop-color: #FFFFFF; stop-opacity: 0; }
+
+/* Same reasoning for every fill/stroke on the device illustration:
+   classes + CSS, never inline var() on presentation attributes. */
+.device-rings {
+  opacity: 0.5;
+  stroke: var(--oc-primary);
+  stroke-width: 1.5;
+  fill: none;
+}
+
+.device-cone {
+  fill: var(--oc-primary-soft);
+}
+
+.device-display {
+  fill: var(--oc-ink);
+}
+
+.device-display-border {
+  stroke: var(--oc-accent-soft);
+  stroke-width: 1.5;
+}
+
+.device-glyph-soft {
+  fill: var(--oc-accent-soft);
+}
+
+.device-glyph-strong {
+  fill: var(--oc-primary-alt);
+}
+
+.device-grip-lines {
+  stroke: #FFFFFF;
+  stroke-opacity: 0.22;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.device-button {
+  fill: #FFFFFF;
+}
+
+.device-button-ring {
+  stroke: var(--oc-primary-strong);
+  stroke-width: 1.5;
+}
+
+.device-sparkline {
+  opacity: 0.55;
+  stroke: var(--oc-accent-strong);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+/* ---- Ambient float on the device group ----
+   transform-box/transform-origin needed because SVG elements don't use
+   the same box model as HTML for percentage-based transform origins. */
+.device-float {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: device-float var(--duration-float) var(--ease-in-out) infinite;
+}
+
+@keyframes device-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* ---- Subtle pulse on the hero chip icons, offset from each other so
+   they don't beat in lockstep ---- */
+.hero-chip__icon--pulse {
+  animation: chip-pulse 2600ms var(--ease-in-out) infinite;
+}
+
+.hero-chip--signal .hero-chip__icon--pulse {
+  animation-delay: 900ms;
+}
+
+@keyframes chip-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.18); opacity: 0.75; }
+}
+
+/* ---- Disable every ambient/looping animation under reduced motion,
+   independent of the .reveal entrance handling in base.css ---- */
+@media (prefers-reduced-motion: reduce) {
+  .device-float,
+  .hero-chip__icon--pulse {
+    animation: none;
+  }
+}
+
+/* JS also applies .no-motion at the document root as a belt-and-braces
+   fallback for browsers/contexts where the media query result and the
+   JS-detected preference might otherwise diverge. */
+.no-motion .device-float,
+.no-motion .hero-chip__icon--pulse {
+  animation: none;
+}
+
+/* ---- Monitoring accent chips (HTML, layered over the SVG) ---- */
+.hero-chip {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  background: var(--oc-surface);
+  border: 1px solid var(--oc-border);
+  border-radius: var(--radius-pill);
+  padding: 10px 16px;
+  box-shadow: var(--shadow-md);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--oc-ink);
+  white-space: nowrap;
+}
+
+.hero-chip__icon {
+  display: inline-flex;
+  color: var(--oc-primary-strong);
+  flex-shrink: 0;
+}
+
+.hero-chip--temp {
+  top: 6%;
+  right: 0%;
+}
+
+.hero-chip--signal {
+  top: 46%;
+  left: 0%;
+}
+
+/* ---- Connected-device node strip (bottom of the stage) ---- */
+.hero-nodes {
+  position: absolute;
+  bottom: 3%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 84%;
+  display: flex;
+  justify-content: space-between;
+}
+
+.hero-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  position: relative;
+  text-align: center;
+}
+
+.hero-node__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--oc-primary);
+  box-shadow: 0 0 0 4px var(--oc-primary-soft);
+  z-index: 1;
+}
+
+.hero-node__label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--oc-ink-muted);
+  line-height: 1.3;
+  max-width: 84px;
+}
+
+.hero-nodes__line {
+  position: absolute;
+  top: 5px;
+  left: 16%;
+  right: 16%;
+  height: 1px;
+  background: repeating-linear-gradient(to right, var(--oc-border-strong) 0 6px, transparent 6px 11px);
+  z-index: 0;
+}
+
+/* ============================================================
+   REMOTE MONITORING USE CASES
+   ============================================================ */
+
+.usecases {
+  background:
+    radial-gradient(circle at 50% 0%, var(--oc-primary-softer) 0%, transparent 60%),
+    var(--oc-surface);
+}
+
+.usecases__head {
+  max-width: 720px;
+  margin-inline: auto;
+  text-align: center;
+  margin-bottom: clamp(40px, 6vw, 80px);
+}
+
+.usecases__head .eyebrow {
+  display: block;
+  margin-bottom: var(--space-sm);
+}
+
+.usecases__intro {
+  margin-top: var(--space-md);
+}
+
+/* ---- Desktop stage: fixed aspect-ratio matches the connector SVG
+   viewBox (1000 x 680 => 25/17) so % card positions map onto viewBox
+   coordinates. ---- */
+.usecases__stage {
+  position: relative;
+  width: 100%;
+  max-width: 1000px;
+  margin-inline: auto;
+  aspect-ratio: 25 / 17;
+}
+
+.usecases__lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.uc-line {
+  stroke: var(--oc-border-strong);
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+}
+
+/* ---- Central hub ---- */
+.uc-hub {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  width: clamp(180px, 22vw, 232px);
+  padding: var(--space-md) var(--space-sm);
+  background: var(--oc-gradient-safe);
+  color: #FFFFFF;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.uc-hub__device {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+  margin-bottom: 2px;
+}
+
+.uc-hub__title {
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+}
+
+.uc-hub__flow {
+  font-weight: 500;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* ---- Use-case cards ---- */
+.uc-card {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  width: clamp(190px, 21vw, 226px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2xs);
+  text-align: left;
+  padding: var(--space-md);
+  background: var(--oc-surface);
+  border: 1px solid var(--oc-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.uc-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-sm);
+  background: var(--oc-primary-soft);
+  color: var(--oc-primary-strong);
+}
+
+.uc-card__icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.uc-card__title {
+  font-weight: 700;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  color: var(--oc-ink);
+}
+
+.uc-card__desc {
+  font-weight: 400;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--oc-ink-muted);
+}
+
+/* ---- Interaction: lift + brand border/glow on hover, focus, and the
+   JS-applied .is-active (touch tap / keyboard). Icon nudges subtly. ---- */
+.uc-card {
+  transition: transform var(--duration-fast) var(--ease-out),
+              box-shadow var(--duration-fast) var(--ease-out),
+              border-color var(--duration-fast) var(--ease-out);
+}
+
+.uc-card__icon {
+  transition: transform var(--duration-fast) var(--ease-out),
+              background-color var(--duration-fast) var(--ease-out);
+}
+
+.uc-card:hover,
+.uc-card:focus-visible,
+.uc-card.is-active {
+  transform: translate(-50%, -50%) translateY(-4px);
+  border-color: var(--oc-primary);
+  box-shadow: var(--shadow-glow);
+}
+
+.uc-card:hover .uc-card__icon,
+.uc-card:focus-visible .uc-card__icon,
+.uc-card.is-active .uc-card__icon {
+  transform: scale(1.08);
+  background: var(--oc-primary);
+  color: #FFFFFF;
+}
+
+/* ---- Connector lines: slow ambient dash flow; the paired line
+   brightens/thickens when its card is active. ---- */
+.uc-line {
+  stroke-dasharray: 5 7;
+  animation: uc-flow 5s linear infinite;
+}
+
+@keyframes uc-flow {
+  to { stroke-dashoffset: -24; }
+}
+
+.uc-line.is-active {
+  stroke: var(--oc-primary);
+  stroke-width: 3;
+  stroke-dasharray: none;
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uc-line {
+    animation: none;
+  }
+  .uc-card,
+  .uc-card__icon {
+    transition: none;
+  }
+}
+
+.no-motion .uc-line {
+  animation: none;
+}
+
+.no-motion .uc-card,
+.no-motion .uc-card__icon {
+  transition: none;
+}
+
+/* ---- Tablet: hide the curved SVG stage, switch to a card grid with a
+   full-width hub band. The stage's aspect-ratio is dropped so it can
+   grow to fit stacked content. ---- */
+@media (max-width: 1023px) {
+  .hero__grid {
+    column-gap: clamp(24px, 4vw, 48px);
+    row-gap: var(--space-md);
+  }
+
+  .hero__visual-inner {
+    max-width: 380px;
+  }
+
+  .usecases__stage {
+    aspect-ratio: auto;
+    max-width: 720px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-md);
+  }
+
+  .usecases__lines {
+    display: none;
+  }
+
+  .uc-hub {
+    position: static;
+    transform: none;
+    width: auto;
+    grid-column: 1 / -1;
+    flex-direction: row;
+    justify-content: center;
+    gap: var(--space-sm);
+    text-align: left;
+  }
+
+  .uc-hub__device {
+    margin-bottom: 0;
+  }
+
+  .uc-hub__flow {
+    flex-basis: 100%;
+    text-align: center;
+    margin-top: 4px;
+  }
+
+  .uc-card {
+    position: static;
+    transform: none;
+    width: auto;
+  }
+
+  /* Static-position cards can't use the translate(-50%,-50%) base, so
+     their hover/active lift is a plain translateY. */
+  .uc-card:hover,
+  .uc-card:focus-visible,
+  .uc-card.is-active {
+    transform: translateY(-4px);
+  }
+}
+
+/* ---- Mobile: single-column vertical stack threaded by a thin gradient
+   rail with node dots. ---- */
+@media (max-width: 767px) {
+  .usecases__stage {
+    grid-template-columns: 1fr;
+    gap: 0;
+    position: relative;
+    padding-left: 34px;
+  }
+
+  /* The connecting rail */
+  .usecases__stage::before {
+    content: "";
+    position: absolute;
+    top: 12px;
+    bottom: 12px;
+    left: 15px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--oc-primary-alt), var(--oc-secondary), var(--oc-accent));
+    border-radius: 2px;
+  }
+
+  .uc-hub,
+  .uc-card {
+    margin-bottom: var(--space-md);
+    position: relative;
+  }
+
+  /* Node dot on the rail for each item */
+  .uc-hub::before,
+  .uc-card::before {
+    content: "";
+    position: absolute;
+    left: -27px;
+    top: 26px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--oc-primary);
+    box-shadow: 0 0 0 4px var(--oc-primary-soft);
+  }
+
+  .uc-hub {
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+  }
+
+  .uc-hub__flow {
+    text-align: center;
+  }
+}
+
+/* ---- Mobile: stack as text -> visual -> CTA, per spec ---- */
+@media (max-width: 767px) {
+  .hero__grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "text"
+      "visual"
+      "cta";
+    row-gap: var(--space-xl);
+  }
+
+  .hero__visual-inner {
+    max-width: 320px;
+    margin-inline: auto;
+  }
+
+  .hero__cta-wrap .btn {
+    width: 100%;
+  }
+
+  /* Shrink chip text/padding so labels don't collide with the device
+     or spill outside the stage at narrow widths. */
+  .hero-chip {
+    padding: 7px 12px;
+    font-size: 0.6875rem;
+    gap: 6px;
+  }
+
+  .hero-chip__icon svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .hero-node__label {
+    font-size: 0.625rem;
+    max-width: 68px;
+  }
+}
